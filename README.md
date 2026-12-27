@@ -8,7 +8,8 @@ flowchart LR
     mgmt["management 10.0.1.0/24"]
   end
   subgraph spoke["Workload spoke 10.1.0.0/16"]
-    app["app 10.1.1.0/24"]
+    app["app 10.1.1.0/24 - Linux VM"]
+    bastion["Bastion Developer"]
     data["data 10.1.2.0/24"]
   end
 
@@ -17,12 +18,15 @@ flowchart LR
   end
   hub <-->|peering| spoke
   hub <-->|peering| shared
+  bastion -->|SSH| app
 ```
 
 ## Design
 
 - The hub holds shared management. Each workload gets its own spoke.
-- Every subnet has its own network security group. Spokes accept SSH only from the hub management subnet.
+- Every subnet has its own network security group. Spokes accept SSH only from the hub management subnet and Bastion.
+- The VM has no public IP and no password login. Admins connect through Bastion with an SSH key.
+- Bastion uses the free Developer tier, which can't cross peerings, so it sits in the workload spoke. In production, one paid Bastion in the hub would serve all spokes.
 - Subnets have no default outbound internet access.
 - There is no Azure Firewall or VPN Gateway, because both bill by the hour even when idle.
 
@@ -47,10 +51,11 @@ terraform destroy
 ```
 
 In PowerShell, set the variable with `$env:ARM_SUBSCRIPTION_ID = "<subscription id>"`.
+The VM accepts the SSH key in `admin.pub`. Replace it with your own public key before you deploy.
 
 ## Roadmap
 
 - [x] Hub-spoke network, security groups, tests and CI
-- [ ] Virtual machines and secure access
+- [x] Virtual machines and secure access (tested, not deployed yet)
 - [ ] Backup, monitoring and alerts
 - [ ] Remote state and deployment from GitHub Actions with OIDC

@@ -12,7 +12,7 @@ variable "environment" {
 variable "location" {
   description = "Azure region for all resources."
   type        = string
-  default     = "polandcentral"
+  default     = "swedencentral"
 }
 
 variable "hub_address_space" {

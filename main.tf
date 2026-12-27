@@ -7,8 +7,8 @@ locals {
     managed_by  = "terraform"
   }
 
-  # Applied to every spoke subnet: SSH only from the hub, nothing else from
-  # inside the network. Inbound internet is already denied by Azure's defaults.
+  # Applied to every spoke subnet: SSH only from the hub and Bastion, nothing
+  # else from inside the network. Azure's defaults already deny the internet.
   spoke_rules = [
     {
       name     = "allow-ssh-from-hub-management"
@@ -17,6 +17,14 @@ locals {
       protocol = "Tcp"
       port     = "22"
       source   = local.management_subnet
+    },
+    {
+      name     = "allow-ssh-from-bastion"
+      priority = 110
+      access   = "Allow"
+      protocol = "Tcp"
+      port     = "22"
+      source   = "168.63.129.16/32"
     },
     {
       name     = "deny-other-vnet-inbound"

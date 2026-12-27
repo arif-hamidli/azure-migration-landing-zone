@@ -34,6 +34,11 @@ variable "inbound_rules" {
     source   = string
   }))
   default = []
+
+  validation {
+    condition     = length(distinct([for r in var.inbound_rules : r.priority])) == length(var.inbound_rules)
+    error_message = "Each inbound rule needs its own priority."
+  }
 }
 
 variable "tags" {

@@ -3,7 +3,7 @@
 provider "azurerm" {
   # azurerm v5 registers no resource providers by default.
   # List only the ones this project uses.
-  resource_providers_to_register = ["Microsoft.Network"]
+  resource_providers_to_register = ["Microsoft.Compute", "Microsoft.Network"]
 
   features {}
 }
