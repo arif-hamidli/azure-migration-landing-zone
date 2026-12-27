@@ -51,6 +51,7 @@ terraform destroy
 ```
 
 In PowerShell, set the variable with `$env:ARM_SUBSCRIPTION_ID = "<subscription id>"`.
+The VM accepts the SSH key in `admin.pub`. Replace it with your own public key before you deploy.
 
 ## Roadmap
 
