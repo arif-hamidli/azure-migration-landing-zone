@@ -41,6 +41,12 @@ variable "spokes" {
         data = "10.1.2.0/24"
       }
     }
+    shared = {
+      address_space = "10.2.0.0/16"
+      subnets = {
+        tools = "10.2.1.0/24"
+      }
+    }
   }
 
   validation {
