@@ -13,6 +13,11 @@ run "default_network" {
     condition     = output.spoke_vnet_names["workload"] == "vnet-workload-dev"
     error_message = "Unexpected spoke network name."
   }
+
+  assert {
+    condition     = output.spoke_vnet_names["shared"] == "vnet-shared-dev"
+    error_message = "Unexpected spoke network name."
+  }
 }
 
 run "every_spoke_is_peered_both_ways" {
