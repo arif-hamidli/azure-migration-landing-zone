@@ -11,7 +11,12 @@ flowchart LR
     app["app 10.1.1.0/24"]
     data["data 10.1.2.0/24"]
   end
+
+  subgraph shared["Shared spoke 10.2.0.0/16"]
+    tools["tools 10.2.1.0/24"]
+  end
   hub <-->|peering| spoke
+  hub <-->|peering| shared
 ```
 
 ## Design
