@@ -13,3 +13,13 @@ run "vm_is_private_and_key_only" {
     error_message = "Password login must be disabled."
   }
 }
+
+
+run "bastion_uses_free_tier" {
+  command = plan
+
+  assert {
+    condition     = azurerm_bastion_host.workload.sku == "Developer"
+    error_message = "Bastion must use the free Developer tier."
+  }
+}
