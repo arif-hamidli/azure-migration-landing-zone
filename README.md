@@ -53,9 +53,19 @@ terraform destroy
 In PowerShell, set the variable with `$env:ARM_SUBSCRIPTION_ID = "<subscription id>"`.
 The VM accepts the SSH key in `admin.pub`. Replace it with your own public key before you deploy.
 
+## Deployed
+
+Deployed to Azure on 28 December 2026, then destroyed to avoid cost.
+
+![Resources in the Azure portal](docs/azure-resources.png)
+
+Logged in to the VM through Bastion. The request to the internet times out, as designed:
+
+![Bastion session on the VM](docs/bastion-login.png)
+
 ## Roadmap
 
 - [x] Hub-spoke network, security groups, tests and CI
-- [x] Virtual machines and secure access (tested, not deployed yet)
+- [x] Virtual machines and secure access 
 - [ ] Backup, monitoring and alerts
 - [ ] Remote state and deployment from GitHub Actions with OIDC
