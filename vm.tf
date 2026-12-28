@@ -15,7 +15,7 @@ resource "azurerm_linux_virtual_machine" "app" {
   name                  = "vm-app-${var.environment}"
   location              = azurerm_resource_group.network.location
   resource_group_name   = azurerm_resource_group.network.name
-  size                  = "Standard_B1s"
+  size                  = "Standard_B2ats_v2"
   network_interface_ids = [azurerm_network_interface.app.id]
   tags                  = local.tags
 
