@@ -7,4 +7,11 @@ resource "azurerm_bastion_host" "workload" {
   sku                 = "Developer"
   virtual_network_id  = module.spoke["workload"].id
   tags                = local.tags
+
+  # Azure rejects Bastion while the network is still being updated.
+  depends_on = [
+    module.spoke,
+    azurerm_virtual_network_peering.hub_to_spoke,
+    azurerm_virtual_network_peering.spoke_to_hub,
+  ]
 }
